@@ -1,4 +1,4 @@
 # masterstorecc
-KİTAPLIK: MODERN KİTAP SATIŞ VE KEŞİF PLATFORMU
+Professional E-Commerce Platform
 
 
