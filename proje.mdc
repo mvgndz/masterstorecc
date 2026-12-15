@@ -1,0 +1,47 @@
+---
+description: MasterStore proje bağlamı ve kuralları
+alwaysApply: true
+---
+# MasterStore
+Türkçe kitap satış sitesi. Alan adı: masterstore.cc. Para birimi TL. Gemini destekli kitap danışmanı.
+
+## Teknoloji (değiştirme)
+Python 3.13, Django 5.2 LTS (sunucu taraflı şablonlar), PostgreSQL (yerelde SQLite), düz CSS + az miktarda JavaScript, WhiteNoise, gunicorn, google-genai, iyzico, Render.
+React, Node derleme adımı veya ek framework ekleme.
+
+## Yapı
+config/ (ayarlar) · core/ · catalog/ · accounts/ · cart/ · orders/ · payments/ · chatbot/ · templates/ · static/
+
+## Veri modeli
+- Category(name, slug)
+- Author(name, slug)
+- Book(title, slug, authors M2M, category FK, isbn unique, publisher, description, price Decimal, stock PositiveInt, cover ImageField, is_active, created_at)
+- Kullanıcı: e-posta ile giriş (özel User modeli, Faz 1'de kurulur)
+- Address(user, full_name, phone, city, district, line)
+- Order(number, user, status, total, shipping_fee, adres kopyası, created_at); OrderItem(order, book, title, unit_price, quantity)
+- status: pending, paid, preparing, shipped, delivered, cancelled
+
+## 1. Güvenlik
+- Sırlar yalnızca ortam değişkeninde; .env Git'e girmez. Üretimde DEBUG=False.
+- CSRF ve şablon kaçışını kapatma. Her sorguda kullanıcı yalnızca kendi sipariş ve adresini görsün.
+- Fiyat, stok ve toplam yalnızca sunucuda hesaplanır.
+- Kart bilgisi sunucuya gelmez ve saklanmaz.
+
+## 2. Performans ve hız
+- select_related/prefetch_related, sayfalama, görsellerde lazy loading ve sabit boyut.
+- Gereksiz kütüphane ekleme.
+
+## 3. Kullanıcı deneyimi
+- Türkçe, anlaşılır hata mesajları; boş durumlar; işlem sonrası bildirim.
+- Klavye ile kullanılabilir, form etiketleri tam.
+
+## 4. Front-end tasarım kalitesi
+- Mobil öncelikli, 320 px'de taşma yok.
+- Renkler ve boşluklar static/css içinde CSS değişkeni. Tutarlı bileşenler.
+
+## Çalışma biçimi
+- Yalnızca istenen fazı yap; ilgisiz dosyaya dokunma.
+- Değişen dosyaları tam yoluyla ver; değişmeyen kodu tekrar yazma; uzun açıklama yapma.
+- Her özelliğe test yaz. Çalıştırmadığın şeyi "çalışıyor" deme.
+- Dış servis kodunda güncel resmî dokümantasyonu doğrula.
+- Faz sonunda docs/DURUM.md güncellemesini ver (en fazla 30 satır).
