@@ -1,0 +1,21 @@
+# Yalnızca yerel geliştirme veritabanı.
+name: masterstore
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: masterstore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env dosyasında POSTGRES_PASSWORD tanımlayın}
+      POSTGRES_DB: masterstore
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h ile TCP üzerinden: ilk kurulumdaki geçici sunucu "hazır" sayılmasın.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "masterstore", "-d", "masterstore"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  pgdata:

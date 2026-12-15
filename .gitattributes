@@ -1,0 +1,2 @@
+# Windows'ta da LF kalsın; yoksa format kontrolü başarısız olur.
+* text=auto eol=lf
